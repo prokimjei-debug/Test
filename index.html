@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>채널 클랜 송년회</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: a winter night stage; a sealed envelope sits centered, opens, and hands over a paper invitation card. Single deliberate dark-night look. */
 :root {
@@ -23,9 +20,9 @@
   --wax-hi: #b8363f;
   --gold: #b48a3e;
   --snow: #e8eef8;
-  --font-display: "Gowun Batang", "Nanum Myeongjo", "AppleMyungjo", serif;
-  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-label: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Apple SD Gothic Neo", Arial, sans-serif;
+  --font-body: "Apple SD Gothic Neo", Arial, sans-serif;
+  --font-label: "Apple SD Gothic Neo", Arial, sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -81,11 +78,6 @@ body {
     linear-gradient(to top left, transparent 49.6%, rgba(0,0,0,.07) 50%, transparent 50.4%) right / 50% 100% no-repeat,
     var(--paper);
   clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
-}
-.env-address {
-  position: absolute; z-index: 4; left: 0; right: 0; bottom: 12%;
-  text-align: center; color: var(--ink-soft);
-  font-family: var(--font-display); font-size: clamp(13px, 3.4vw, 16px);
 }
 .flap {
   position: absolute; left: 0; right: 0; top: 0; height: 60%; z-index: 5;
@@ -161,11 +153,13 @@ body {
 .event b { color: var(--wax); font-weight: 700; }
 
 .awards { list-style: none; margin: 6px 0 0; padding: 16px 18px; background: #f3ecdd; border-radius: 4px; display: grid; gap: 10px; }
-.awards-title { display: block; grid-column: 1 / -1; font-family: var(--font-label); font-size: 11px; letter-spacing: .2em; color: var(--gold); margin: 0 0 2px; }
+.awards-title { display: block; grid-column: 1 / -1; white-space: nowrap; font-family: var(--font-label); font-size: 11px; letter-spacing: .2em; color: var(--gold); margin: 0 0 2px; }
 .awards li { display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 8px; font-size: 15px; }
 .awards li svg { width: 18px; height: 18px; color: var(--gold); }
 
 .rsvp { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--paper-deep); text-align: center; display: grid; gap: 20px; justify-items: center; }
+.rsvp-head { display: grid; gap: 8px; }
+.rsvp-note { margin: 0; font-size: 14px; color: var(--ink-soft); word-break: keep-all; }
 .rsvp-q { font-family: var(--font-display); font-size: clamp(18px, 4.8vw, 22px); margin: 0; word-break: keep-all; }
 .btns { display: flex; gap: 14px; justify-content: center; min-height: 52px; }
 .btn {
@@ -208,12 +202,11 @@ body > .btn-no.fleeing {
       <div class="env-back"></div>
       <div class="letter" aria-hidden="true">
         <div class="letter-inner">
-          <small>2023 · CHANNEL CLAN</small>
+          <small>2026 · CHANNEL CLAN</small>
           <strong>송년회 초대장</strong>
         </div>
       </div>
       <div class="env-front"></div>
-      <div class="env-address">채널 클랜 송년회 준비위원회 드림</div>
       <div class="flap"></div>
       <button class="seal" id="seal" type="button" aria-label="왁스 실링을 눌러 봉투 열기">
         <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -227,8 +220,8 @@ body > .btn-no.fleeing {
           <path fill="url(#waxG)" d="M50 3c7 0 9 5 15 6s11-2 15 3 1 10 5 15 9 6 9 13-6 9-6 15 5 10 1 15-10 3-14 7-4 11-11 13-10-4-15-4-9 6-15 3-5-10-10-13-12-2-15-8 3-10 2-16-7-9-5-15 9-6 11-12 0-11 6-14 10 2 15-1 7-8 13-8z"/>
           <circle cx="50" cy="50" r="29" fill="none" stroke="#5e0f17" stroke-width="2.5" opacity=".7"/>
           <circle cx="50" cy="50" r="25" fill="none" stroke="#d76a70" stroke-width="1" opacity=".45"/>
-          <text x="50" y="61" text-anchor="middle" font-family="Gowun Batang, serif" font-weight="700" font-size="32" fill="#5e0f17">C</text>
-          <text x="51" y="60" text-anchor="middle" font-family="Gowun Batang, serif" font-weight="700" font-size="32" fill="#d9767b" opacity=".55">C</text>
+          <text x="50" y="61" text-anchor="middle" font-family="Apple SD Gothic Neo, Arial, sans-serif" font-weight="700" font-size="32" fill="#5e0f17">C</text>
+          <text x="51" y="60" text-anchor="middle" font-family="Apple SD Gothic Neo, Arial, sans-serif" font-weight="700" font-size="32" fill="#d9767b" opacity=".55">C</text>
         </svg>
       </button>
     </div>
@@ -237,8 +230,8 @@ body > .btn-no.fleeing {
 
   <article class="invite" id="invite" hidden aria-live="polite">
     <header>
-      <p class="eyebrow">2023 Channel Clan Year-End Party</p>
-      <h1>23년 <em>채널 클랜</em> 송년회에<br>초대합니다</h1>
+      <p class="eyebrow">2026 Channel Clan Year-End Party</p>
+      <h1>26년 <em>채널 클랜</em> 송년회에<br>초대합니다</h1>
       <svg class="ornament" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h48M72 7h48" stroke="currentColor" stroke-width="1"/><path d="M60 1l6 6-6 6-6-6z" fill="currentColor"/></svg>
     </header>
 
@@ -264,7 +257,10 @@ body > .btn-no.fleeing {
     </div>
 
     <footer class="rsvp" id="rsvp">
-      <p class="rsvp-q">채널 클랜 송년회에 참석하시겠어요?</p>
+      <div class="rsvp-head">
+        <p class="rsvp-q">채널 송년회 이벤트에 참석하시겠어요?</p>
+        <p class="rsvp-note">12월 10일 당일 행사 참석 여부와 별개예요.</p>
+      </div>
       <div class="btns" id="btns">
         <button class="btn btn-yes" id="yes" type="button">Yes</button>
         <button class="btn btn-no" id="no" type="button">No</button>
@@ -346,7 +342,7 @@ body > .btn-no.fleeing {
   document.getElementById('yes').addEventListener('click', function () {
     no.remove();
     document.getElementById('rsvp').innerHTML =
-      '<div class="thanks"><strong>참석해주셔서 고마워요!</strong><span>송년회에서 만나요. 마니또에게 선행도 잊지 마세요.</span></div>';
+      '<div class="thanks"><strong>이벤트 참석 고마워요!</strong><span>마니또 선행도, 채그인 아일랜드 보물찾기도 잊지 마세요.</span></div>';
     if (reduce) return;
     var colors = ['#8b1c26', '#b48a3e', '#ece2cd', '#e8eef8', '#b8363f'];
     for (var i = 0; i < 80; i++) {

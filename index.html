@@ -186,6 +186,50 @@ body > .btn-no.fleeing {
 .confetti { position: fixed; top: -12px; width: 8px; height: 14px; z-index: 60; pointer-events: none; border-radius: 2px; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
+/* ---------- Manitto page ---------- */
+.link-btn {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-weight: 700; font-size: 15px; text-decoration: none;
+  padding: 12px 20px; border-radius: 999px; border: 2px solid var(--wax); color: var(--wax); background: transparent;
+  cursor: pointer; transition: background-color .2s ease, color .2s ease;
+}
+.link-btn:hover { background: var(--wax); color: var(--card); }
+.link-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.link-btn[aria-disabled="true"] { border-color: var(--paper-deep); color: var(--ink-soft); cursor: default; background: transparent; }
+.back { font-size: 14px; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+.back:hover { color: var(--wax); }
+.m-head { display: grid; gap: 14px; }
+.m-head h1 { text-align: left; }
+.m-lead { font-family: var(--font-display); font-size: clamp(17px, 4.4vw, 20px); font-weight: 700; color: var(--wax); margin: 0; word-break: keep-all; }
+.m-body { margin: 0; line-height: 1.75; font-size: 15.5px; word-break: keep-all; }
+.rules { margin: 0; padding: 16px 18px; background: #f3ecdd; border-radius: 4px; display: grid; gap: 10px; }
+.rules div { display: grid; grid-template-columns: 44px 1fr; gap: 10px; font-size: 15px; line-height: 1.6; }
+.rules dt { font-weight: 700; color: var(--gold); }
+.rules dd { margin: 0; word-break: keep-all; }
+.check { margin-top: 32px; padding: 22px; border: 1px solid var(--paper-deep); border-radius: 6px; display: grid; gap: 14px; background: var(--card); }
+.check h2 { font-family: var(--font-display); font-size: 20px; margin: 0; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.field select, .field input {
+  font: inherit; font-size: 16px; color: var(--ink); background: #fff;
+  border: 1px solid var(--paper-deep); border-radius: 6px; padding: 12px 14px; width: 100%; min-width: 0;
+}
+.field input { letter-spacing: .2em; text-transform: uppercase; }
+.field select:focus-visible, .field input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.check .btn { justify-self: stretch; }
+.check .btn[disabled] { opacity: .6; cursor: progress; }
+.m-error { margin: 0; font-size: 14px; color: var(--wax); min-height: 1.2em; }
+.m-result { border-radius: 6px; padding: 22px; background: var(--night-2); color: var(--snow); text-align: center; display: grid; gap: 6px; animation: cardIn .6s ease both; }
+.m-result small { font-size: 13px; color: var(--paper-shade); }
+.m-result strong { font-size: clamp(24px, 7vw, 32px); }
+.m-result span { font-size: 13px; color: var(--paper-shade); }
+.extra { margin-top: 36px; padding-top: 24px; border-top: 1px dashed var(--paper-deep); display: grid; gap: 18px; }
+.extra h2 { font-family: var(--font-display); font-size: 20px; margin: 0; }
+.extra-item { display: grid; gap: 10px; }
+.extra-item h3 { margin: 0; font-size: 16px; }
+.extra-item p { margin: 0; line-height: 1.7; font-size: 15px; color: var(--ink); word-break: keep-all; }
+.view-manitto .btn-no.fleeing { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
@@ -246,6 +290,7 @@ body > .btn-no.fleeing {
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg>특이한 선행 1등</li>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg>남의 마니또 많이 맞춘 1등</li>
         </ul>
+        <a class="link-btn" href="#manitto">마니또 확인 →</a>
       </section>
 
       <section class="event">
@@ -268,8 +313,61 @@ body > .btn-no.fleeing {
       <p class="no-taunt" id="taunt"></p>
     </footer>
   </article>
+
+  <article class="invite" id="manitto" hidden>
+    <div class="m-head">
+      <a class="back" href="#invite">← 초대장으로</a>
+      <p class="eyebrow" style="text-align:left">Offline Pre event</p>
+      <h1>클랜 마니또</h1>
+      <p class="m-lead">나의 마니또에게 작은 친절을 선물해 주세요!</p>
+      <p class="m-body">마니또가 정해지면 상대방이 눈치채지 못하도록 소소한 선행이나 배려를 실천해 주세요.</p>
+      <dl class="rules">
+        <div><dt>미션</dt><dd>마니또를 위한 선행이나 소소한 챙김 실천하기</dd></div>
+        <div><dt>비용</dt><dd>총 사용 비용 1,000원 이내 (비용 없는 챙김 권장)</dd></div>
+      </dl>
+    </div>
+
+    <form class="check" id="mForm" novalidate>
+      <h2>마니또 확인하기</h2>
+      <div class="field">
+        <label for="mName">내 이름</label>
+        <select id="mName" required><option value="">이름을 선택하세요</option></select>
+      </div>
+      <div class="field">
+        <label for="mCode">개인 코드 (6자리)</label>
+        <input id="mCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="예: AB12CD" required>
+      </div>
+      <button class="btn btn-yes" id="mBtn" type="submit">마니또 확인하기</button>
+      <p class="m-error" id="mErr" role="alert"></p>
+      <div class="m-result" id="mResult" hidden aria-live="polite">
+        <small>나의 마니또는</small>
+        <strong id="mTarget"></strong>
+        <span id="mTeam"></span>
+      </div>
+    </form>
+
+    <section class="extra">
+      <h2>추가 이벤트</h2>
+      <div class="extra-item">
+        <h3>선행 자랑하기</h3>
+        <p>내가 실천한 선행을 공유해 주세요. 선행 개수 1등과 특히 인상적인 선행 1등에게 시상합니다.</p>
+        <a class="link-btn" id="bragBtn" target="_blank" rel="noopener">자랑하기</a>
+      </div>
+      <div class="extra-item">
+        <h3>남의 마니또 맞히기</h3>
+        <p>다른 사람의 마니또가 누구인지 추리해 보세요. 가장 많이 맞힌 1명에게 선물을 드립니다. (제출 답변 최대 7개)</p>
+        <a class="link-btn" id="guessBtn" target="_blank" rel="noopener">마니또 예감하기</a>
+      </div>
+    </section>
+  </article>
 </main>
 
+<script id="manitto-data" type="application/json">{"iter": 200000, "people": [["데이터분석팀", "eunice.ko(유니스)"], ["데이터분석팀", "gregory.en(그레고리)"], ["데이터분석팀", "raeon.ion(래온)"], ["세그먼트TF", "baekseol.gi(백설)"], ["세그먼트TF", "chloe.roh(클로이)"], ["채널그로스기술유닛", "cherry.coke(체리)"], ["채널그로스기술유닛", "huni.combo(후니)"], ["채널그로스기술유닛", "teemo.captain(티모)"], ["채널그로스기술유닛", "tei.sty(테이)"], ["채널그로스파티", "eddy.growth(에디)"], ["채널그로스파티", "lylah.s(라일라)"], ["채널그로스파티", "py.lee(파이)"], ["채널그로스파티", "raiz.kim(라이즈)"], ["채널그로스PM유닛", "nina.ahn(니나)"], ["채널그로스PM유닛", "rosa.rosie(로사)"], ["채널그로스PM유닛", "sera.pin(세라)"], ["채널그로스PM유닛", "silver.hs(실버)"], ["채널기술밴드", "dk.jj(디케이)"], ["채널디자인유닛", "jacob.ey(제이콥)"], ["채널디자인유닛", "tina.na(티나)"], ["채널디자인유닛", "xia.lala(시아)"], ["채널디자인유닛", "yves.xmas(이브)"], ["채널디자인유닛", "zack.tack(잭)"], ["채널서버유닛", "eden.yb(이든)"], ["채널인플로우기술유닛", "benny.ahn(베니)"], ["채널인플로우기술유닛", "cdragon.cd(씨드래곤)"], ["채널인플로우기술유닛", "daisy.dani(데이지)"], ["채널인플로우기술유닛", "dion.ho(디온)"], ["채널인플로우기술유닛", "doy.ou(도이)"], ["채널인플로우기술유닛", "pebble.stone(페블)"], ["채널인플로우기술유닛", "q.rcode(큐)"], ["채널인플로우유닛", "flo.in(플로)"], ["채널인플로우유닛", "kyra.k(카이라)"], ["채널인플로우유닛", "nate.on(네이트)"], ["채널인플로우파티", "scott.an(스캇)"], ["채널인플로우PM유닛", "haru.achm(하루)"], ["채널인플로우PM유닛", "sena.rita(세나)"], ["", "zinga.k(징가)"]], "enc": {"eunice.ko(유니스)": ["0NJmBjEIsR9D5RD9KTXKqw==", "zB7AtLcMGgk25b7h", "eALVquiSQRTtDK1kNoj9UJ+Q6ez++xDqEf0AB9d8Qz2w+NG0Lw=="], "gregory.en(그레고리)": ["4jGsBsN/BoYWCORQQ21Uhg==", "vu8tBx/Mx3rTCY7o", "2kd60gsaqCamwMpI7jGZ6cENb9juP0/7w99CYg=="], "raeon.ion(래온)": ["lhFLt8gOE2/SPrUMcMmXXA==", "B7CTT5GsVBaZHIq+", "LP15Dyfe2Ww8yWt/WZFRjFSPqeeiBgM3zz22v3FSdw=="], "baekseol.gi(백설)": ["aW6az7sndA3Wj1DowlyCBQ==", "Sf1PRnYIDy1mAUbj", "DmyMzuSrnvMNE8C2XGSfY3Q4Ilb1KASoweazDntofqI="], "chloe.roh(클로이)": ["Ai6gzS0pEcf2jRaoEhSKxg==", "XfqG1qcomEkmpm19", "/4QrRDPAsc9N4WYa22prKemukg4HGgt3W+xnE4DC3pQ="], "cherry.coke(체리)": ["Q/UN3GiDNiolKshHoEQ7hw==", "blhlGfD00XcxbVgy", "YfOVb9jIjx8Wk7BQMyStJz+IdwHeKFVO0hYKkWfkd8RCErE="], "huni.combo(후니)": ["C5ApzY6FGf+EHNTuEK1p+Q==", "Cgm1+4wwpp9zBwVV", "rytxhBBDhqnoS6YWqtdEnGtAktJAACg4gZApRbD46NYw"], "teemo.captain(티모)": ["y55FYKvbU5YRitFCFhkc0w==", "H9yIUWLqk5XM4iQb", "a/Wklxu3rWDh5JeHXc+j+ew+o9dSHPJBkkSv9H7xEEc="], "tei.sty(테이)": ["z340itx2WhSybcErFxiUYg==", "S3c6MIEm0Riu2H2a", "xH2ry/9HcfsCeEBaMQFW/0dKj6RBxXkJh5cBBDc7Y6v/"], "eddy.growth(에디)": ["WkjTdHctrrhpaBwmoNiiMw==", "BuKqowZ8MCN7jnuS", "cJJbIv/U+f/1zChNTr9c8ldokscCAKtaU/EtYYid"], "lylah.s(라일라)": ["LWYk4zp+HLlwchGgtOqfAQ==", "1Ha59DGgDs1/WF9w", "2YChZ64kkufHqq16LRh9W8DAoXi82B+Y0mN5UXg+4WRcF01B"], "py.lee(파이)": ["aAbMHVHxddQU4O5audMFwA==", "cb3JggRY/vubYZsX", "mBO6SFehE0lSDMHEq6WDUIq7lBaIq2tWWupQgpAOdrGx+Vcno/uGqg=="], "raiz.kim(라이즈)": ["MNQfCXVVA/Xd5GohrmEMlw==", "iIspd4GmPmd2qQ3Q", "iwO5MNUXIPt2ypjl6VPe965tZSQI5jS7/N5gHIm1jw=="], "nina.ahn(니나)": ["ddr3o4Wr0layDnWYlNrgSA==", "rfiRt2bGM5IfNMMs", "mgMleT8O7Sg1B4N7Ofh0bbd+olUilXM4t0F7lWpzyw=="], "rosa.rosie(로사)": ["uW3bWYZK2PEYUHIOQXA6Vw==", "Qq6FnAzHzoOxsxzy", "D5g9p0LCNT/hPVaH0LEF+cU+lT+Umb9PYp0q+W+1Iqb37rE="], "sera.pin(세라)": ["UPgoBWdr0pWrgAaie/cGCw==", "OMLEffk3DGQzVJlM", "bFmJHwEHtrrbf4+yp0uG61MQf/VO10wKmO4+jcivJF/jvA=="], "silver.hs(실버)": ["uGDCvbZTuKWL1O5XyblOqw==", "J3vOeN8FHGBVePkf", "VOu2dQddeMpOoRO+crJKX++icQvHNYFERORafnhxd9T8sjA="], "dk.jj(디케이)": ["D+8d/VSis+gBfgx1JMzO3A==", "VeLw/zaJVZ3Invd8", "eoPFwmmxHV9alJuiHlwTrYhcJYKoq/kRzr2xH/3IIkXE"], "jacob.ey(제이콥)": ["D/4LYJL50buY7N8nkmiJPg==", "KEXSxLk2uRXayMJR", "i7pDFyWJUCq+wMi7dfm4DdHjL3E/mFle6Fg/JdhJ"], "tina.na(티나)": ["uiiCkwPLnBDqiJqmdvamSA==", "3xPGiEszqogIiAUL", "3x2HHCcPEi7373Ppe/CliYpapwEvjdnaGjBx7YNj0Q=="], "xia.lala(시아)": ["akTZGQKnhBXUqVxWxM+0BA==", "yr47hvrN62akeLpf", "Ye4zy536wg34XbJuF24Euxq9p88t78jvQfqNoQ1QbUsGBw=="], "yves.xmas(이브)": ["CUDS7McS/yLe2XPwHwwCmw==", "KNUrXfuh5XZPlukw", "6E6Wkn3+Cj4cDRaNnyVfqZZFHh7qimhShr5kQM9hFF1bQg=="], "zack.tack(잭)": ["kAJOy+Qe3fWHUU3GB3t01Q==", "sQLkCGgxCMIyD3xA", "/FLOIxXW3NTu0/MFYVSe6Dx9Lhmpf60FUqv71i0amdbr"], "eden.yb(이든)": ["QwzR6CF3AOclfZWf8jc3Ww==", "6mdAaam8Dv7TOXvV", "Lfe//xcBfcVtbpvbjbQv4ProC2lVo+WXMJKVy7xXY39x92fm"], "benny.ahn(베니)": ["xFB1+frM01qtt9b1zK+Iyg==", "2gclg52fShC5LFJv", "PjK6n6HzkZfEiYkrIOdNuUN9sVRu3L6uHyC6ecKkb9/KmRU="], "cdragon.cd(씨드래곤)": ["TFZ5vFR7GA84OtIyCnCAwg==", "JIsnFwXJnWzzrhmP", "fKGNHETIoa3OzMoBrwRmWYjn56B/tLshQuPWM8Bjh8ygg5rUHm5bZw=="], "daisy.dani(데이지)": ["781AynvPR6G8mIVm+8mkkQ==", "c3uLFkDGvv5ZoT05", "0NlzHUug+rJMQqv0x2mv2eniTIDaFHuJnQRA4PUHG+0="], "dion.ho(디온)": ["ZomVuWTmevrBeHLaPSeC7Q==", "ayuXP1dKes/roqj3", "behbOcZ4l9eUOkfa2Niv93vxSmS2NOQ7ipl0uaLL"], "doy.ou(도이)": ["6Qr3lj+8GXNev4fhR1CqiQ==", "65kBYwiPsmBQX8Lz", "1VwW7NEPAldq5bQ2fDQZv/IM0LNR67MNkL5Awlqalg=="], "pebble.stone(페블)": ["oOXpux0sxpB5/gUKEygFrA==", "Yhw19eAxsEqxe/th", "DcrmoHZsWqjyNEfDloxjHeTweis6Q0q0W5jCHplYuk6mHuE="], "q.rcode(큐)": ["OpKB/U7wgTBDVMeZkW4Prw==", "D2eiGC+Ig7C2sJto", "4dT//8rDHSf+w/tKDXOY76/zHgzmECLr92oRbuyecq3E"], "flo.in(플로)": ["7X+5MUQxA8FVh11uVC5srQ==", "RHfhNY0Bz//9ywNx", "ts73R20q37RCaKDR+BGT+k85fpR6adXFg5E2LPP80Y8="], "kyra.k(카이라)": ["KJOZCYP3BmeJrfr0gzIJVg==", "kNeai/VOSg2re5sK", "BKkNmGmBKNVks4cxV4mdxWfG+GWRjFvXMZxy4Dy+"], "nate.on(네이트)": ["E6nqglhi1iB7GuXD6qTHrg==", "iFVPkEdQusmJAWS1", "O85B0/Fa1Oy11qjeMROFy9G+eNxco4bzchlp3+aqdnn6"], "scott.an(스캇)": ["kUPCb6+kd11p8kSl+jg0zA==", "5x5C1YCdYouufN7j", "3qy2n5mwn2/wFxLlh3oTDh4EVCGpHSQzcddCInDIUTOzxg=="], "haru.achm(하루)": ["VN2zUrAUToh2GnuBrlbdzg==", "QB5fCcvtN57stHjX", "6VNTvyvEhC8DXoCD2T7d8Mhpw4kt/FvVX+aqm7CVK69593If"], "sena.rita(세나)": ["8RrWl20c2Ik1hzfvUs0DLQ==", "T6qk2EYnukRcU5b8", "qASkfU8hF+a6eKq/jHKcnGhNKpFrnMfcWHVnENAypoVlWBHU5Q=="], "zinga.k(징가)": ["G9Qt4bICOjFF/LWIF5bZAg==", "hKae33Sdd4FAuaBD", "e8u/3p1jho/TiD4zeImLbuMHFZ33JTBVaM/9KJz/zY6L"]}}</script>
+<script>
+/* 구글폼 링크를 여기에 넣으세요. 비워두면 버튼이 '링크 준비 중'으로 보여요. */
+var BRAG_FORM_URL = "";
+var GUESS_FORM_URL = "";
+</script>
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -302,9 +400,69 @@ body > .btn-no.fleeing {
     setTimeout(function () { stage.classList.add('gone'); }, 1650 * t);
     setTimeout(function () {
       stage.hidden = true; invite.hidden = false;
+      history.replaceState(null, '', '#invite');
       window.scrollTo(0, 0);
       document.getElementById('yes').focus({ preventScroll: true });
     }, 2150 * t);
+  });
+
+  /* Views */
+  var manitto = document.getElementById('manitto');
+  function route() {
+    var h = location.hash;
+    var m = h === '#manitto';
+    document.body.classList.toggle('view-manitto', m);
+    if (m || h === '#invite') {
+      stage.hidden = true;
+      invite.hidden = m; manitto.hidden = !m;
+      window.scrollTo(0, 0);
+    }
+  }
+  addEventListener('hashchange', route);
+  route();
+
+  /* Manitto */
+  var D = JSON.parse(document.getElementById('manitto-data').textContent);
+  var teamOf = {};
+  var sel = document.getElementById('mName'), groups = {};
+  D.people.forEach(function (p) {
+    teamOf[p[1]] = p[0];
+    var t = p[0] || '기타';
+    if (!groups[t]) { groups[t] = document.createElement('optgroup'); groups[t].label = t; sel.appendChild(groups[t]); }
+    var o = document.createElement('option'); o.value = p[1]; o.textContent = p[1]; groups[t].appendChild(o);
+  });
+  function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
+  function reveal(name, code) {
+    var e = D.enc[name], te = new TextEncoder();
+    return crypto.subtle.importKey('raw', te.encode(code + '|' + name), 'PBKDF2', false, ['deriveKey'])
+      .then(function (km) { return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e[0]), iterations: D.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
+      .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e[1]) }, key, b64(e[2])); })
+      .then(function (pt) { return new TextDecoder().decode(pt); });
+  }
+  var form = document.getElementById('mForm'), codeIn = document.getElementById('mCode');
+  var mBtn = document.getElementById('mBtn'), mErr = document.getElementById('mErr'), mRes = document.getElementById('mResult');
+  function resetResult() { mRes.hidden = true; mErr.textContent = ''; }
+  sel.addEventListener('change', resetResult);
+  codeIn.addEventListener('input', resetResult);
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = sel.value, code = codeIn.value.replace(/\s+/g, '').toUpperCase();
+    resetResult();
+    if (!name) { mErr.textContent = '내 이름을 먼저 선택해 주세요.'; sel.focus(); return; }
+    if (code.length !== 6) { mErr.textContent = '개인 코드 6자리를 입력해 주세요.'; codeIn.focus(); return; }
+    mBtn.disabled = true; mBtn.textContent = '확인 중…';
+    reveal(name, code).then(function (t) {
+      document.getElementById('mTarget').textContent = t;
+      document.getElementById('mTeam').textContent = teamOf[t] || '';
+      mRes.hidden = false;
+    }).catch(function () {
+      mErr.textContent = '이름과 코드가 맞지 않아요. 받은 코드를 다시 확인해 주세요.';
+    }).then(function () { mBtn.disabled = false; mBtn.textContent = '마니또 확인하기'; });
+  });
+  [['bragBtn', BRAG_FORM_URL], ['guessBtn', GUESS_FORM_URL]].forEach(function (x) {
+    var a = document.getElementById(x[0]);
+    if (/^https:\/\//.test(x[1])) { a.href = x[1]; }
+    else { a.setAttribute('aria-disabled', 'true'); a.textContent += ' · 링크 준비 중'; a.addEventListener('click', function (e) { e.preventDefault(); }); }
   });
 
   /* Runaway No button */

@@ -48,7 +48,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 'Gowun Batang','Cormora
 #stage2.show{opacity:1;transform:none;pointer-events:auto}
 .head{text-align:center;flex:none}
 .name{font:400 clamp(58px,17vw,84px)/.9 'Mrs Saint Delafield','Nanum Pen Script',cursive;letter-spacing:0;margin:0}
-.name .kr{font-family:'Nanum Pen Script',cursive;font-size:.82em;margin-left:.2em}
+.name .kr{font-family:'Nanum Pen Script',cursive;font-size:.82em;margin-left:.14em}
+.hot{display:inline-block;font:700 .66em/1 'Fredoka',sans-serif;color:var(--red);letter-spacing:.03em;transform:rotate(-7deg) translateY(-.12em);text-shadow:.045em .045em 0 var(--ink)}
 .sub{font:600 13px/1 'Cormorant Garamond',serif;letter-spacing:.42em;text-transform:uppercase;margin:6px 0 0;padding-left:.42em;color:var(--ink)}
 .fig{position:relative;flex:1 1 auto;min-height:220px;margin:10px 0 4px}
 .big{position:absolute;left:0;right:0;bottom:0;top:12%;width:100%;height:88%}
@@ -120,7 +121,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
 <main id="stage2" aria-hidden="true">
   <header class="head">
-    <h1 class="name">hot <span class="kr">쭌</span></h1>
+    <h1 class="name"><span class="hot">HOT</span><span class="kr">쭌</span></h1>
     <p class="sub">34th birthday party</p>
   </header>
 

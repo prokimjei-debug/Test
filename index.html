@@ -27,7 +27,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 'Gowun Batang','Cormora
 .env{position:relative;width:min(88vw,400px);aspect-ratio:1.42;perspective:1200px}
 .env .back{position:absolute;inset:0;background:var(--kraft2);border-radius:6px;box-shadow:0 18px 30px -18px #3b2a1580}
 .letter{position:absolute;left:6%;right:6%;top:8%;height:86%;background:var(--paper);border-radius:3px;z-index:2;display:grid;place-items:center;transition:transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 6px #0002}
-.letter span{font:400 40px/1 'Fredoka',sans-serif;color:var(--red);opacity:.9}
+.letter{place-items:start center}
+.letter .cake{width:auto;height:58%;margin-top:4%}
 .pocket{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(170deg,var(--kraft),#dccaa9);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
 .pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,#0000000d 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,#0000000d 50%,transparent 50.6%)}
 .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top center;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s}
@@ -49,7 +50,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 'Gowun Batang','Cormora
 .head{text-align:center;flex:none}
 .name{font:400 clamp(58px,17vw,84px)/.9 'Mrs Saint Delafield','Nanum Pen Script',cursive;letter-spacing:0;margin:0}
 .name .kr{font-family:'Nanum Pen Script',cursive;font-size:.82em;margin-left:.14em}
-.hot{display:inline-block;font:700 .66em/1 'Fredoka',sans-serif;color:var(--red);letter-spacing:.03em;transform:rotate(-7deg) translateY(-.12em);text-shadow:.045em .045em 0 var(--ink)}
+.hot{display:inline-block;height:.8em;width:auto;aspect-ratio:200/84;vertical-align:-.02em;transform:rotate(-6deg)}
 .sub{font:600 13px/1 'Cormorant Garamond',serif;letter-spacing:.42em;text-transform:uppercase;margin:6px 0 0;padding-left:.42em;color:var(--ink)}
 .fig{position:relative;flex:1 1 auto;min-height:220px;margin:10px 0 4px}
 .big{position:absolute;left:0;right:0;bottom:0;top:12%;width:100%;height:88%}
@@ -98,7 +99,26 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <div class="to">쭌의 생일 파티에 당신을 초대합니다<b>For you</b></div>
   <div class="env" id="env">
     <div class="back"></div>
-    <div class="letter"><span>34</span></div>
+    <div class="letter"><svg class="cake" viewBox="0 0 120 112" aria-hidden="true">
+      <g stroke="#1d1a17" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M50 99L46 107H74L70 99" fill="#fbf7ef"/>
+        <ellipse cx="60" cy="96" rx="48" ry="6" fill="#fbf7ef"/>
+        <path d="M22 66V90Q60 97 98 90V66" fill="#fbf7ef"/>
+        <path d="M22 66Q22 74 26 74Q30 74 30 69Q32 78 37 76Q40 74 40 70Q44 79 49 75Q52 72 53 70Q57 78 62 74Q64 72 66 70Q70 79 75 75Q77 73 78 70Q82 77 87 74Q90 72 90 69Q94 76 98 72V66Q60 58 22 66Z" fill="#fff"/>
+        <path d="M34 44V63Q60 68 86 63V44" fill="#fbf7ef"/>
+        <path d="M34 44Q34 51 38 51Q41 51 42 47Q44 55 48 53Q51 51 52 48Q55 56 60 52Q62 50 63 48Q66 55 70 53Q73 51 74 48Q77 55 81 52Q84 50 86 48V44Q60 38 34 44Z" fill="#fff"/>
+        <rect x="49" y="24" width="6" height="19" rx="1" fill="#fff"/>
+        <rect x="65" y="24" width="6" height="19" rx="1" fill="#fff"/>
+        <path d="M49 30L55 27M49 36L55 33M49 42L55 39M65 30L71 27M65 36L71 33M65 42L71 39" stroke="#cf3a2e" stroke-width="1.4"/>
+        <path d="M52 10C55 15 56 17 56 19 56 21 54 23 52 23 50 23 48 21 48 19 48 17 50 14 52 10Z" fill="#cf3a2e" stroke-width="1.3"/>
+        <path d="M68 10C71 15 72 17 72 19 72 21 70 23 68 23 66 23 64 21 64 19 64 17 66 14 68 10Z" fill="#cf3a2e" stroke-width="1.3"/>
+      </g>
+      <g fill="none" stroke="#cf3a2e" stroke-width="2" stroke-linecap="round">
+        <path d="M22 80Q60 87 98 80"/>
+        <path d="M60 82C50 72 42 77 46 82 49 86 57 84 60 82 63 84 71 86 74 82 78 77 70 72 60 82Z"/>
+        <path d="M60 82L53 98M60 82L67 99"/>
+      </g>
+    </svg></div>
     <div class="pocket"></div>
     <div class="flap"><i></i></div>
     <button class="seal" id="seal" aria-label="왁스 실링을 눌러 초대장 열기">
@@ -121,7 +141,22 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
 <main id="stage2" aria-hidden="true">
   <header class="head">
-    <h1 class="name"><span class="hot">HOT</span><span class="kr">쭌</span></h1>
+    <h1 class="name"><svg class="hot" viewBox="0 0 200 84" role="img" aria-label="HOT">
+      <defs>
+        <filter id="crayon2" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="7" result="w"/>
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="3" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 2" result="m"/>
+          <feComposite in="d" in2="m" operator="in"/>
+        </filter>
+      </defs>
+      <g filter="url(#crayon2)"><text x="84" y="76" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="78" letter-spacing="2" fill="#cf3a2e" stroke="#cf3a2e" stroke-width="3" stroke-linejoin="round">HOT</text></g>
+      <g transform="rotate(14 180 30)" stroke="#1d1a17" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M180 6C186 16 195 21 195 32 195 41 188 47 180 47 172 47 165 41 165 32 165 25 169 21 172 16 174 23 176 25 178 25 176 19 177 12 180 6Z" fill="#cf3a2e"/>
+        <path d="M180 26C184 31 187 34 187 38 187 42 184 45 180 45 176 45 173 42 173 38 173 35 176 32 177 29Z" fill="#f4a196" stroke-width="1.2"/>
+      </g>
+    </svg><span class="kr">쭌</span></h1>
     <p class="sub">34th birthday party</p>
   </header>
 
